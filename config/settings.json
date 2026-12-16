@@ -1,0 +1,33 @@
+{
+    "project_name": "QuantResearch AI",
+    "version": "0.1.0",
+    "market": "India",
+    "currency": "INR",
+    "benchmark": "^NSEI",
+    "default_period": "5y",
+    "data_interval": "1d",
+    "trading_days_per_year": 252,
+    "default_tickers": [
+        "RELIANCE.NS",
+        "TCS.NS",
+        "HDFCBANK.NS",
+        "INFY.NS",
+        "ICICIBANK.NS"
+    ],
+    "risk_parameters": {
+        "risk_free_rate": 0.065,
+        "var_confidence": 0.95,
+        "rolling_window": 252
+    },
+    "technical_indicators": {
+        "sma_short": 20,
+        "sma_medium": 50,
+        "sma_long": 200,
+        "rsi_period": 14,
+        "macd_fast": 12,
+        "macd_slow": 26,
+        "macd_signal": 9
+    },
+    "database_path": "database/quantresearch.duckdb",
+    "random_seed": 42
+}
