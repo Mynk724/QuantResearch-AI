@@ -168,3 +168,74 @@ implementation. Advanced financial analytics and research
 modules are under development.
 
 <!-- PHASE_2_END -->
+
+<!-- PHASE_3_START -->
+
+## Phase 3: Financial Research and Valuation
+
+Implemented modules:
+
+- Market risk and return analytics
+- Financial ratio and growth analysis
+- Financial health screening
+- Industry and peer comparisons
+- Relative valuation proxies
+- Constant-growth and multi-stage DCF
+- Historical cash flow normalization
+- Illustrative CAPM discount rates
+- Reverse DCF
+- Monte Carlo valuation scenarios
+- Broad-group and industry-adjusted financial scoring
+- Nine-module Streamlit research dashboard
+
+### Verified development snapshot
+
+- Research universe: 50 Nifty 50 companies
+- Original DCF coverage: 30 companies
+- Advanced DCF coverage: 27 companies
+- Reverse DCF solutions: 22 companies
+- Broad-group financial scores: 47 companies
+- Industry-adjusted financial scores: 26 companies
+- Monte Carlo attempted draws: 270,000
+- Valid simulated valuations: 269,983
+- Research visualization files: 33
+- Automated regression and dashboard tests: 203
+
+These are development-snapshot results, not live market
+statistics or investment performance measures.
+
+### Run the dashboard
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The company research pages require an authorized local
+database and research reports. Without those files,
+the dashboard displays data-availability warnings and
+retains its hypothetical valuation calculators.
+
+### Research limitations
+
+Reported FCF is an exploratory equity cash flow proxy,
+not verified FCFE or FCFF.
+
+CAPM risk-free rates and equity risk premiums are
+illustrative. Simulation distributions and financial
+scoring weights are not empirically calibrated.
+
+Current constituent membership introduces survivorship
+limitations. Historical publication dates and point-in-time
+financial snapshots are unavailable.
+
+The valuation model has not demonstrated predictive
+accuracy, portfolio alpha or benchmark outperformance.
+
+Market prices are comparison references, not intrinsic
+value ground truth.
+
+Provider data, private reports, database files and
+credentials are excluded from GitHub synchronization.
+
+<!-- PHASE_3_END -->
