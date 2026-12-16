@@ -9,3 +9,9 @@ data/raw/
 data/processed/
 .ipynb_checkpoints/
 .venv/
+
+
+# Phase 2 security and data protection
+*.bak
+*.zip
+reports/

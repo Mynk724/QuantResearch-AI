@@ -86,3 +86,85 @@ For educational and research purposes only.
 Not intended for live trading or investment advice.
 Public data usage permissions must be verified
 before production deployment.
+
+
+
+<!-- PHASE_2_START -->
+
+## Phase 2: Financial Data Engineering
+
+Implemented:
+
+- Persistent DuckDB financial research database.
+- Current Nifty 50 constituent universe.
+- Historical market and benchmark data ingestion.
+- Incremental ETL with transactional updates.
+- Annual and quarterly fundamental data ingestion.
+- Financial statement availability tracking.
+- Canonical financial metric mapping.
+- Data quality auditing and anomaly management.
+- Reusable automated regression tests.
+- Query performance benchmarking.
+- Persistent backup and recovery validation.
+
+### Development validation
+
+- 52/52 automated regression tests passed.
+- 28/28 additional validation checks passed.
+- Nine database tables and six analytical views.
+- Six representative SQL queries benchmarked.
+- 120 timed query executions.
+- All six query outputs preserved after optimization.
+- Backup recovery successfully validated.
+
+These are development and data engineering validation
+results, not investment strategy performance metrics.
+
+### Local database initialization
+
+From the project root:
+
+```python
+from database.connection import initialize_database
+
+initialize_database()
+```
+
+This creates the database schema and analytical views.
+It does not automatically populate historical financial data.
+
+### Running tests
+
+After installing dependencies:
+
+```bash
+python -m unittest discover -s tests -p "test_market_etl.py"
+python -m unittest discover -s tests -p "test_fundamental_etl.py"
+```
+
+The financial quality integration tests require a populated
+local financial database:
+
+```bash
+python -m unittest discover -s tests -p "test_financial_quality.py"
+```
+
+### Research limitations
+
+- Current index membership introduces survivorship bias.
+- Historical financial publication dates are not verified.
+- Fundamental availability is based on retrieval dates.
+- Some financial metrics and statements are unavailable.
+- Historical return anomalies require independent verification.
+- Corporate actions and benchmark comparability require care.
+- Missing financial values must not be replaced with zero.
+
+Raw financial data, local databases and provider-derived
+reports are excluded from GitHub pending verification of
+redistribution permissions.
+
+The application currently uses its initial dashboard
+implementation. Advanced financial analytics and research
+modules are under development.
+
+<!-- PHASE_2_END -->
