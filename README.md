@@ -239,3 +239,44 @@ Provider data, private reports, database files and
 credentials are excluded from GitHub synchronization.
 
 <!-- PHASE_3_END -->
+
+<!-- PHASE_4_START -->
+
+## Phase 4: Factor Investing and Statistical Research
+
+Implemented:
+
+- Momentum and low-volatility factors
+- Current value and quality scoring
+- Cross-sectional factor rankings
+- Chronological research partitions
+- Pearson and Spearman information coefficients
+- HAC inference and block-bootstrap analysis
+- False discovery rate correction
+- Stationarity and cointegration diagnostics
+- Cross-sectional regressions and VIF analysis
+- Reversal, residual momentum and liquidity factors
+- Expanding-window adaptive factor selection
+- Frozen candidate research protocol
+- Streamlit factor research dashboard
+
+### Exploratory research results
+
+| Metric | Result |
+|---|---:|
+| Best exploratory Rank IC | 0.13593 |
+| Best exploratory ICIR | 0.82861 |
+| Positive FDR-significant evaluations | 5 |
+| Cumulative automated tests | 320 |
+
+These results use reused validation data.
+They are not independently confirmed predictive results
+or executable portfolio returns.
+
+The reserved holdout begins on 2025-12-15.
+It remains excluded from predictive evaluation in Phase 4.
+
+Private financial data and generated research reports
+are not committed to the source repository.
+
+<!-- PHASE_4_END -->

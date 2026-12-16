@@ -93,7 +93,7 @@ def show_table(frame, columns=None):
     st.dataframe(
         frame,
         hide_index=True,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -124,7 +124,7 @@ def show_chart(frame, x, y, kind="bar", **kwargs):
 
     st.plotly_chart(
         chart,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -621,7 +621,7 @@ elif page == "DCF and Reverse DCF":
 
         st.plotly_chart(
             figure,
-            use_container_width=True
+            width="stretch"
         )
 
     st.subheader("CAPM calculator")
@@ -693,7 +693,7 @@ elif page == "Monte Carlo":
 
         st.plotly_chart(
             figure,
-            use_container_width=True
+            width="stretch"
         )
 
     show_table(simulation)
@@ -845,3 +845,17 @@ st.caption(
     "QuantResearch AI | Educational financial research "
     "prototype | No investment recommendations"
 )
+
+
+# PHASE_4_FACTOR_DASHBOARD
+from dashboard.factor_research import render_factor_research
+
+st.sidebar.divider()
+
+if st.sidebar.checkbox(
+    "Show Factor Research",
+    value=False,
+    key="show_factor_research"
+):
+    st.divider()
+    render_factor_research()
