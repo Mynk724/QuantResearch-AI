@@ -86,6 +86,7 @@ function render(){
   const list=by('limit-list');list.replaceChildren();
   for(const [label,ok,bad] of limits){const row=node('div','limit-item');row.append(node('span','',label),node('span','pill '+(ok?'good':''),ok?'Verified':bad));if(ok)row.lastChild.style.background='#173c38';list.append(row)}
   renderPerformance()
+  if(typeof window.renderResearchExplorer==='function')window.renderResearchExplorer(data);
 }
 function validSnapshot(x){
   return x&&x.schema_version===1&&typeof x.data_as_of==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.data_as_of)
@@ -99,3 +100,104 @@ if(location.protocol==='https:'||location.protocol==='http:'){
   .then(x=>{if(!validSnapshot(x))throw Error('Snapshot schema invalid');data=x;render();put('snapshot-status',x.source==='verified_PR9_release'?'Verified release snapshot':'Latest verified published snapshot')})
   .catch(()=>put('snapshot-status','Embedded verified snapshot · refresh unavailable'))
 }
+
+
+// Verified stock-level research explorer. UI-only; no model inference or order requests.
+(function(){
+  const el=id=>document.getElementById(id);
+  const put=(id,x)=>{el(id).textContent=x==null?'—':String(x)};
+  const fmt=(x,n=4)=>Number.isFinite(x)?x.toFixed(n):'—';
+  const percent=(x)=>Number.isFinite(x)?(100*x).toFixed(2)+'%':'—';
+  const stateLabels={POSITIVE_TARGET:'Positive model target',NEGLIGIBLE_TARGET:'Negligible model target',RANKED_NOT_SELECTED:'Ranked, not selected',RANKED_NO_PORTFOLIO:'Ranked; no target available',UNAVAILABLE:'Unavailable'};
+  const origins={PROVIDER_OBSERVED:'Provider observed',DERIVED_NSE_BRIDGE:'Experimental bridge',MISSING:'Missing reference quote'};
+  let dataset=null, mode='reference', selected=null, page=0;
+  const PAGE=15;
+  function panel(){return dataset[mode]}
+  function choose(t){selected=t;el('ex-search').value=t;put('ex-search-status','');renderDetail()}
+  function renderDetail(){
+    const p=panel(),r=p.rows.find(a=>a.ticker===selected);
+    if(!r)return;
+    put('ex-ticker',r.ticker);
+    put('ex-class',stateLabels[r.classification]||'Unavailable');
+    el('ex-class').classList.toggle('good',r.classification==='POSITIVE_TARGET'&&mode==='current'&&p.available);
+    put('ex-score',fmt(r.score));put('ex-rank',r.rank==null?'—':r.rank+' / '+p.valid_rankings);
+    put('ex-weight',percent(r.target_weight));put('ex-regime',p.regime?p.regime.replaceAll('_',' '):'—');
+    put('ex-risk',percent(p.estimated_portfolio_volatility));put('ex-origin',origins[r.origin]||'Unavailable');
+    const reasons={
+      POSITIVE_TARGET:'The archived or registered optimizer assigned a positive target weight to this ticker.',
+      NEGLIGIBLE_TARGET:'The ticker entered the optimization set, but its target weight is numerically negligible.',
+      RANKED_NOT_SELECTED:'A valid model score exists, but the ticker was outside the optimized target set.',
+      RANKED_NO_PORTFOLIO:'A model ranking exists but no portfolio target is available.',
+      UNAVAILABLE:'No verified model score or portfolio target is available for this ticker in this mode.'
+    };
+    put('ex-reason',reasons[r.classification]||reasons.UNAVAILABLE);
+    put('ex-review',mode==='reference'?'Historical example only; no current holding period':p.available?(p.rebalance_due?'Registered rebalance target; next-session paper execution only':'Review at the next scheduled 20-session rebalance'):'Not scheduled; current signal unavailable');
+  }
+  function renderTable(){
+    const p=panel(),q=el('ex-filter').value;
+    const subset=p.rows.filter(r=>q==='ALL'||r.classification===q);
+    const maxPage=Math.max(0,Math.ceil(subset.length/PAGE)-1);page=Math.max(0,Math.min(page,maxPage));
+    const table=el('ex-table');table.replaceChildren();
+    for(const r of subset.slice(page*PAGE,(page+1)*PAGE)){
+      const tr=document.createElement('tr'),first=document.createElement('td'),b=document.createElement('button');
+      b.className='ex-stock-btn';b.type='button';b.textContent=r.ticker;
+      b.addEventListener('click',()=>{choose(r.ticker);el('ex-ticker').scrollIntoView({behavior:'smooth',block:'center'})});
+      first.append(b);tr.append(first);
+      for(const [i,x] of [r.rank==null?'—':r.rank,fmt(r.score),percent(r.target_weight),stateLabels[r.classification]||'Unavailable'].entries()){
+        const td=document.createElement('td');td.textContent=x;
+        if(i===3)td.className='ex-class-text '+(r.classification==='UNAVAILABLE'?'ex-unavailable':r.classification==='POSITIVE_TARGET'?'ex-positive':'');
+        tr.append(td);
+      }
+      table.append(tr);
+    }
+    if(!subset.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='No stocks match this filter.';tr.append(td);table.append(tr)}
+    put('ex-page-label',subset.length?((page*PAGE+1)+'–'+Math.min((page+1)*PAGE,subset.length)+' of '+subset.length+' equities'):'0 equities');
+    el('ex-prev').disabled=page===0;el('ex-next').disabled=page>=maxPage;
+  }
+  function renderMode(){
+    const p=panel();
+    el('ex-reference').setAttribute('aria-pressed',mode==='reference'?'true':'false');
+    el('ex-current').setAttribute('aria-pressed',mode==='current'?'true':'false');
+    put('ex-asof','As of '+p.as_of);
+    if(mode==='reference'){
+      put('ex-notice-title','Historical reference — not a current investment signal');
+      put('ex-notice-text','Verified archived rankings and target weights. Experimental bridge inputs are not production-authorized. No trades were generated.');
+    }else if(!p.available){
+      put('ex-notice-title','Current model output unavailable');
+      put('ex-notice-text',p.provider_coverage+' of 240 provider observations at the last audit; 228 required. No eligible current forecast verified. Historic ranks are not substituted.');
+    }else{
+      put('ex-notice-title','Verified registered research signal');
+      put('ex-notice-text','Portfolio targets are research outputs, not instructions to invest. Independent profitability is unproven; simulated monitoring only.');
+    }
+    const choices=el('ex-tickers');choices.replaceChildren();
+    for(const r of p.rows.slice().sort((a,b)=>a.ticker.localeCompare(b.ticker))){
+      const o=document.createElement('option');o.value=r.ticker;choices.append(o);
+    }
+    if(!p.rows.some(r=>r.ticker===selected))selected=(p.rows.find(r=>r.rank===1)||p.rows[0]).ticker;
+    el('ex-search').value=selected;renderDetail();renderTable();
+  }
+  function setMode(m){mode=m;page=0;el('ex-filter').value='ALL';put('ex-search-status','');renderMode()}
+  el('ex-reference').addEventListener('click',()=>setMode('reference'));
+  el('ex-current').addEventListener('click',()=>setMode('current'));
+  el('ex-filter').addEventListener('change',()=>{page=0;renderTable()});
+  el('ex-prev').addEventListener('click',()=>{page--;renderTable()});
+  el('ex-next').addEventListener('click',()=>{page++;renderTable()});
+  el('ex-form').addEventListener('submit',e=>{
+    e.preventDefault();const q=el('ex-search').value.trim().toUpperCase();
+    if(!q){put('ex-search-status','Enter a ticker.');return}
+    const rows=panel().rows;
+    const exact=rows.find(r=>r.ticker===q||r.ticker===q+'.NS');
+    if(exact){choose(exact.ticker);return}
+    const matches=rows.filter(r=>r.ticker.startsWith(q));
+    if(matches.length===1){choose(matches[0].ticker);return}
+    put('ex-search-status',matches.length?'Multiple matches: select a full ticker from the list.':'Ticker not in the frozen 240-equity universe.');
+  });
+  // Existing dashboard updates data from snapshot.json; refresh this explorer too.
+  window.renderResearchExplorer=function(snapshot){
+    const d=snapshot&&snapshot.decision_support;
+    if(!d||!d.reference||!d.current||!Array.isArray(d.reference.rows)||!Array.isArray(d.current.rows)
+       ||d.reference.rows.length!==240||d.current.rows.length!==240)return;
+    dataset=d;renderMode();
+  };
+  window.renderResearchExplorer(data);
+})();
