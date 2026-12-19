@@ -144,5 +144,136 @@
     "predictive_checkpoint": "2b2e59e716d34375e1c075ef107d928e2dcde021ef7eae069add145f0fdeeb7f",
     "economic_checkpoint": "64242efb095492203af955f00f7f107a58eb0f6c66de99204baad8f13a656ffe",
     "monitor_checkpoint": "bc0d0f4e325b02f0ba9d39915b649456d1178ba20c4e47beacf1daa4e3773ffb"
+  },
+  "historical_reference_demo": {
+    "label": "HISTORICAL_REFERENCE_ONLY",
+    "as_of": "2026-12-18",
+    "regime": "stress",
+    "reference_stock_coverage": 233,
+    "provider_coverage": 172,
+    "valid_scores": 228,
+    "portfolio_securities": 46,
+    "derived_score_count": 61,
+    "derived_target_weight": 0.2959764056760534,
+    "estimated_annualized_volatility": 0.10825963508805994,
+    "solver": "CLARABEL",
+    "top_rankings": [
+      {
+        "rank": 1,
+        "ticker": "RADICO.NS",
+        "score": 0.9436790040646226,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "rank": 2,
+        "ticker": "IIFL.NS",
+        "score": 0.8649534882948409,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "rank": 3,
+        "ticker": "DIVISLAB.NS",
+        "score": 0.8552628935290656,
+        "origin": "DERIVED_NSE_BRIDGE"
+      },
+      {
+        "rank": 4,
+        "ticker": "CUPID.NS",
+        "score": 0.8518379441581715,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "rank": 5,
+        "ticker": "REDINGTON.NS",
+        "score": 0.8316410153489113,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "rank": 6,
+        "ticker": "UNOMINDA.NS",
+        "score": 0.8280862832795839,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "rank": 7,
+        "ticker": "PRESTIGE.NS",
+        "score": 0.82125963006106,
+        "origin": "DERIVED_NSE_BRIDGE"
+      },
+      {
+        "rank": 8,
+        "ticker": "FEDERALBNK.NS",
+        "score": 0.8161619121255945,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "rank": 9,
+        "ticker": "INDIGO.NS",
+        "score": 0.8151624799089434,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "rank": 10,
+        "ticker": "ASAHIINDIA.NS",
+        "score": 0.8125306892079418,
+        "origin": "DERIVED_NSE_BRIDGE"
+      }
+    ],
+    "top_allocations": [
+      {
+        "ticker": "HCLTECH.NS",
+        "weight": 0.04999999975580816,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "ticker": "GESHIP.NS",
+        "weight": 0.04999999972668159,
+        "origin": "DERIVED_NSE_BRIDGE"
+      },
+      {
+        "ticker": "FEDERALBNK.NS",
+        "weight": 0.0499999997185657,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "ticker": "AUROPHARMA.NS",
+        "weight": 0.04999999958040627,
+        "origin": "DERIVED_NSE_BRIDGE"
+      },
+      {
+        "ticker": "GAIL.NS",
+        "weight": 0.04999999932746925,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "ticker": "TITAN.NS",
+        "weight": 0.04999999885312315,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "ticker": "ADANIPORTS.NS",
+        "weight": 0.04999999867557266,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "ticker": "PNBHOUSING.NS",
+        "weight": 0.04999999838400097,
+        "origin": "PROVIDER_OBSERVED"
+      },
+      {
+        "ticker": "ASAHIINDIA.NS",
+        "weight": 0.04999999759464999,
+        "origin": "DERIVED_NSE_BRIDGE"
+      },
+      {
+        "ticker": "CHENNPETRO.NS",
+        "weight": 0.049999988103942114,
+        "origin": "DERIVED_NSE_BRIDGE"
+      }
+    ],
+    "source_checkpoint_sha256": "893e4e8cb3c4857cfab06ec1df08fd39e96357d87114bf664f85b6b856e78075",
+    "production_authorized": false,
+    "prospective": false,
+    "paper_fills": 0
   }
 }
