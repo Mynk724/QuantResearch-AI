@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "source": "verified_daily_checkpoint_export",
+  "data_as_of": "2026-12-18",
+  "published_at": "2026-12-19T14:32:16.061685+05:30",
+  "repo_url": "https://github.com/Mynk724/QuantResearch-AI",
+  "release_url": "https://github.com/Mynk724/QuantResearch-AI/tree/b5ffa9b33e499e3baae49033b07765274750bd02/research_updates/quantresearch_v2",
+  "model": {
+    "incumbent": "V1",
+    "challenger": "V2",
+    "horizon_sessions": 20,
+    "role": "V2_SHADOW_ONLY"
+  },
+  "coverage": {
+    "universe": 240,
+    "provider": 172,
+    "minimum": 228,
+    "reference": 233,
+    "reference_predictions": 228,
+    "production_authorized": false,
+    "audit_predictions": 157,
+    "audit_error": 0.0,
+    "reference_as_of": "2026-12-18"
+  },
+  "financial_intelligence": {
+    "announcements": 176460,
+    "unique_finbert_texts": 95238,
+    "nlp_features": 15,
+    "delivery_features": 16,
+    "backtests": 60
+  },
+  "historical": {
+    "label": "Retrospective, previously examined samples; risk-optimized, 25 bps transaction costs",
+    "rows": [
+      {
+        "period": "validation",
+        "model": "V1",
+        "rank_ic": 0.017629523023014272,
+        "icir": 0.16851599503470227,
+        "positive_frequency": 0.6556291390728477,
+        "annual_return": 0.0843092443,
+        "sharpe": 0.6432493253,
+        "sortino": 0.8813205508,
+        "drawdown": 0.1693401031,
+        "information_ratio": 0.0506889272,
+        "alpha_q": 1.0,
+        "turnover": 11.3947731894
+      },
+      {
+        "period": "validation",
+        "model": "V2",
+        "rank_ic": 0.029023052923097935,
+        "icir": 0.2833927573855626,
+        "positive_frequency": 0.6754966887417219,
+        "annual_return": 0.0983025431,
+        "sharpe": 0.7381033089,
+        "sortino": 1.0176993043,
+        "drawdown": 0.1689508667,
+        "information_ratio": 0.1909918474,
+        "alpha_q": 1.0,
+        "turnover": 11.3862932348
+      },
+      {
+        "period": "recent_evaluation",
+        "model": "V1",
+        "rank_ic": 0.02588075028697498,
+        "icir": 0.18189575224900736,
+        "positive_frequency": 0.588495575221239,
+        "annual_return": 0.1937370414,
+        "sharpe": 1.1585525732,
+        "sortino": 1.6433699136,
+        "drawdown": 0.1323239671,
+        "information_ratio": 1.5971258552,
+        "alpha_q": 1.0,
+        "turnover": 15.4881318065
+      },
+      {
+        "period": "recent_evaluation",
+        "model": "V2",
+        "rank_ic": 0.029735872764979927,
+        "icir": 0.2035246070299211,
+        "positive_frequency": 0.584070796460177,
+        "annual_return": 0.1653518393,
+        "sharpe": 1.0334335628,
+        "sortino": 1.4738746601,
+        "drawdown": 0.1383771368,
+        "information_ratio": 1.4699911675,
+        "alpha_q": 1.0,
+        "turnover": 15.9189425784
+      }
+    ]
+  },
+  "prospective": {
+    "status": "AWAITING_FIXED_FUTURE_WINDOW",
+    "required_sessions": 252,
+    "required_valid_dates": 228,
+    "sessions_observed": 0,
+    "v1_dates": 0,
+    "shadow_dates": 0,
+    "matured_dates": 0
+  },
+  "paper": {
+    "status": "AWAITING_FIRST_PROSPECTIVE_REBALANCE",
+    "verified_sessions": 0,
+    "required_sessions": 252,
+    "fills": 0,
+    "nav_inr": null,
+    "net_annual_return": null,
+    "sharpe": null,
+    "sortino": null,
+    "max_drawdown": null,
+    "benchmark_verified": false,
+    "economic_acceptance_authorized": false
+  },
+  "latest_forecasts": {
+    "status": "NO_PROSPECTIVE_FORECASTS",
+    "signal_date": null,
+    "rows": []
+  },
+  "limits": {
+    "profitability_verified": false,
+    "total_return_benchmark_verified": false,
+    "survivorship_bias_resolved": false,
+    "corporate_actions_verified": false,
+    "historical_membership_verified": false,
+    "real_money_authorized": false,
+    "automated_backend_verified": false
+  },
+  "targets": {
+    "rank_ic": 0.1,
+    "icir": 0.75,
+    "positive_frequency": 0.75,
+    "sharpe": 2.0,
+    "sortino": 3.0,
+    "max_drawdown": 0.15,
+    "information_ratio": 1.0,
+    "alpha_q": 0.05
+  },
+  "latest_completed_benchmark_session": "2026-12-18",
+  "last_workflow_status": "WAIT_POST_FREEZE_SESSION",
+  "evidence_sha256": {
+    "historical_release": "1113d0fc18260023c45626b9dda41f309f6f3e321451c9d030881add3b2bd364",
+    "daily_checkpoint": "056cef0c0c1352c04cb56ff99c2855baadaea16dbe038f9577146a495f7e11b0",
+    "predictive_checkpoint": "2b2e59e716d34375e1c075ef107d928e2dcde021ef7eae069add145f0fdeeb7f",
+    "economic_checkpoint": "64242efb095492203af955f00f7f107a58eb0f6c66de99204baad8f13a656ffe",
+    "monitor_checkpoint": "bc0d0f4e325b02f0ba9d39915b649456d1178ba20c4e47beacf1daa4e3773ffb"
+  }
+}
