@@ -1,0 +1,112 @@
+{
+  "project": "QuantResearch AI",
+  "public_application": "https://mynk724.github.io/QuantResearch-AI/",
+  "stock_explorer": "https://mynk724.github.io/QuantResearch-AI/#stock-explorer",
+  "deployment_branch": "gh-pages",
+  "deployment_commit": "36dd38ba35d3444970df09b8902d6cad2f0e7e83",
+  "source_release_commit": "b5ffa9b33e499e3baae49033b07765274750bd02",
+  "public_dashboard_archive_sha256": "a2694f386cf649056fc1e0171f032087da39ba8541ae7bf02c77b80e8bf79688",
+  "deployment_status": "PUBLIC_SITE_ASSET_HASHES_VERIFIED",
+  "reference_date": "2026-12-18",
+  "searchable_securities": 240,
+  "reference_valid_scores": 228,
+  "reference_optimizer_candidates": 46,
+  "research_classifications": {
+    "POSITIVE_TARGET": 29,
+    "NEGLIGIBLE_TARGET": 17,
+    "RANKED_NOT_SELECTED": 182,
+    "UNAVAILABLE": 12
+  },
+  "reference_only": true,
+  "forecast_horizon_sessions": 20,
+  "archived_reference_regime": "stress",
+  "estimated_reference_portfolio_volatility": 0.10825963508805994,
+  "financial_intelligence": {
+    "announcements": 176460,
+    "unique_finbert_texts": 95238,
+    "nlp_features": 15,
+    "delivery_features": 16,
+    "backtests": 60
+  },
+  "historical_backtests": {
+    "label": "Retrospective, previously examined samples; risk-optimized, 25 bps transaction costs",
+    "rows": [
+      {
+        "period": "validation",
+        "model": "V1",
+        "rank_ic": 0.017629523023014272,
+        "icir": 0.16851599503470227,
+        "positive_frequency": 0.6556291390728477,
+        "annual_return": 0.0843092443,
+        "sharpe": 0.6432493253,
+        "sortino": 0.8813205508,
+        "drawdown": 0.1693401031,
+        "information_ratio": 0.0506889272,
+        "alpha_q": 1.0,
+        "turnover": 11.3947731894
+      },
+      {
+        "period": "validation",
+        "model": "V2",
+        "rank_ic": 0.029023052923097935,
+        "icir": 0.2833927573855626,
+        "positive_frequency": 0.6754966887417219,
+        "annual_return": 0.0983025431,
+        "sharpe": 0.7381033089,
+        "sortino": 1.0176993043,
+        "drawdown": 0.1689508667,
+        "information_ratio": 0.1909918474,
+        "alpha_q": 1.0,
+        "turnover": 11.3862932348
+      },
+      {
+        "period": "recent_evaluation",
+        "model": "V1",
+        "rank_ic": 0.02588075028697498,
+        "icir": 0.18189575224900736,
+        "positive_frequency": 0.588495575221239,
+        "annual_return": 0.1937370414,
+        "sharpe": 1.1585525732,
+        "sortino": 1.6433699136,
+        "drawdown": 0.1323239671,
+        "information_ratio": 1.5971258552,
+        "alpha_q": 1.0,
+        "turnover": 15.4881318065
+      },
+      {
+        "period": "recent_evaluation",
+        "model": "V2",
+        "rank_ic": 0.029735872764979927,
+        "icir": 0.2035246070299211,
+        "positive_frequency": 0.584070796460177,
+        "annual_return": 0.1653518393,
+        "sharpe": 1.0334335628,
+        "sortino": 1.4738746601,
+        "drawdown": 0.1383771368,
+        "information_ratio": 1.4699911675,
+        "alpha_q": 1.0,
+        "turnover": 15.9189425784
+      }
+    ]
+  },
+  "provider_stocks": 172,
+  "required_provider_stocks": 228,
+  "production_coverage_gate": false,
+  "current_verified_forecasts": 0,
+  "paper_fills": 0,
+  "independent_profitability_verified": false,
+  "unattended_backend_verified": false,
+  "real_money_trading": false,
+  "hosting_cost_inr": 0,
+  "public_raw_data": false,
+  "public_model_weights": false,
+  "source_hashes": {
+    "D1_dashboard.py": "a82f26edd1cae48a414adc7256df2c905a4915dda44d9e4bb1186586665da788",
+    "D2_backend.py": "9264f9ed35c30597d7c6e62ddaf9fb8766cb223de8326a7be0f08016e9c0ef3d",
+    "D3_publish.py": "96184ce2a4149e6e1482042fb6012608ce25efeb4f2515fccc65cfbff98ea74f",
+    "D4_reference_demo.py": "4e8e1a16beea03d000952b12c79685453100fe9fe7b7497efb158cf0a1288b01",
+    "D5_stock_explorer.py": "d7b6f9662cf33b3613b0a95ce9da6c5dbaca473c31c07c4a407325e00878c949",
+    "D2_daily.py": "54e3340b36fb24e13d27419da9fe78bdf51d9c21905d093034a7613d1c8e5912",
+    "D5_daily.py": "13148635e7ddcb671d2b681dd8190fb0b37df47dbd3d8cde14e56c081dd07a34"
+  }
+}

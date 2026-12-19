@@ -1,5 +1,16 @@
 # QuantResearch AI
 
+<!-- QUANTRESEARCH_DEPLOYMENT_START -->
+
+## Live application
+
+**[Open QuantResearch AI](https://mynk724.github.io/QuantResearch-AI/)** · [Stock research explorer](https://mynk724.github.io/QuantResearch-AI/#stock-explorer) · [Deployment & usage guide](research_updates/quantresearch_v2/deployment/README.md)
+
+Deployed interactive equity research prototype: 240 searchable securities, historical model rankings, risk-optimized target weights, 20-session forecast horizon, and separate current-forecast eligibility checks. Historical reference outputs are not live investment recommendations. The private Colab backend is refreshed manually; independent prospective profitability is not yet established.
+
+<!-- QUANTRESEARCH_DEPLOYMENT_END -->
+
+
 ## Multi-Agent Financial Research and Portfolio
 ## Risk Intelligence Platform
 

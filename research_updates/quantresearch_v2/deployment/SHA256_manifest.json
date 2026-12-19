@@ -1,0 +1,11 @@
+{
+  "research_updates/quantresearch_v2/deployment/README.md": "9ffe507abb06f4cc4366f9fe82e5439b262095ce2523fcd0afe2e9bdf840d0c3",
+  "research_updates/quantresearch_v2/deployment/public_deployment_receipt.json": "848c1465ad8fcf82e50319e94fffb0bcb81e7d6bb52455dd4480d8cbfe9cd0a6",
+  "research_updates/quantresearch_v2/deployment/source/D1_dashboard.py": "a82f26edd1cae48a414adc7256df2c905a4915dda44d9e4bb1186586665da788",
+  "research_updates/quantresearch_v2/deployment/source/D2_backend.py": "9264f9ed35c30597d7c6e62ddaf9fb8766cb223de8326a7be0f08016e9c0ef3d",
+  "research_updates/quantresearch_v2/deployment/source/D3_publish.py": "96184ce2a4149e6e1482042fb6012608ce25efeb4f2515fccc65cfbff98ea74f",
+  "research_updates/quantresearch_v2/deployment/source/D4_reference_demo.py": "4e8e1a16beea03d000952b12c79685453100fe9fe7b7497efb158cf0a1288b01",
+  "research_updates/quantresearch_v2/deployment/source/D5_stock_explorer.py": "d7b6f9662cf33b3613b0a95ce9da6c5dbaca473c31c07c4a407325e00878c949",
+  "research_updates/quantresearch_v2/deployment/source/D2_daily.py": "54e3340b36fb24e13d27419da9fe78bdf51d9c21905d093034a7613d1c8e5912",
+  "research_updates/quantresearch_v2/deployment/source/D5_daily.py": "13148635e7ddcb671d2b681dd8190fb0b37df47dbd3d8cde14e56c081dd07a34"
+}
