@@ -1,0 +1,54 @@
+{
+  "source_hashes": {
+    "source/PR1_acquisition_2791b2ad40e2.py": "2791b2ad40e27e5b3b005bd11adf5192e7a0431d4f255a959c9c0e52e554e4b0",
+    "source/PR4_block2.py": "b9dc62fd3ddc100d4813aa88e01ce311379fd06f6eda04f30d37f52c8a409601",
+    "source/PR4_block3_training.py": "497360ae3b968c895d93c636cb2fafb673dbd90d9adfc46c896f2560a2925ac1",
+    "source/PR5_block1.py": "afc51377676f4d1602cae85b9b79f353a4026d368dff010ac4828e618140527c",
+    "source/PR5_block2.py": "6691fb485c79ae388a5b59120bfe844a31c5962a2148a0f2f78bf2fdca83dd48",
+    "source/PR6_block1.py": "136f969410be0bb364c2c3905b475b6cecd07475595768c76835f8fcd7040edc",
+    "source/PR6_block2.py": "71cb7fdfad60b518d59e4ecd3c91998446183d84397e783a9bc39bcacee8eddb",
+    "source/PR6_block3.py": "5f2c6b25ed92f79589f3a454f8d3a8d4208207e94374205f89fe0e57284d29b7",
+    "source/PR7_block1.py": "edea748771af4995c3a6698b104e2d9c2911dccd3a14ab460b9b8f805c7fa66d",
+    "source/PR7_block2.py": "90a63df7217c08543300ae5519a730d02aaf419f17d4ebf97ca159283e997d2d",
+    "source/PR7_block3.py": "b17b096a4006db5f2c522bac8a822b73a2352a6b80a8654e71aca22a83b1334d",
+    "source/PR8_block1.py": "609be3f32b15677852f98ef5a99852860dae9e81b206620b5d78a88aae5bd457",
+    "source/PR8_block2.py": "3ec9085cd6b89cd3646f058a5d5e329ec59eadc980f372dd471ee6cc2706ef66",
+    "source/PR8_block3.py": "dbd7b841adc8b205d0edecc0e5d7d2aadb8ab0b68627d8578388e5e76ee6263e",
+    "source/PR9_block1.py": "599233560bc7ecbd4454f7da7ae0f90413b04b5961ee27cf9a4017cbe4db5753",
+    "source/PR9_daily.py": "5958080219c8464837076471aa5589a1455cdf088bac57c9418f1282d01f653b",
+    "support/frozen_engine_verified.py": "6c8858de52489bcb93f577f50b430cbb49bdcfa2a27836a9f637003f04daa59f",
+    "support/original_optimizer_execution_functions.py": "bc9e29ed60986d19d7b7799d106ae1af1d90b47149cbe8f3af13f8f6ddd0e6e5"
+  },
+  "private_artifact_hashes": {
+    "R4_frozen_20d_champion.joblib": "e0e16b926152d2cc991a4369b319b3220107a5c0a98600dbd1a88bdbc0ef12fd",
+    "V2_frozen_20d_challenger.joblib": "dc3fc43e27e5c6c58598a4b7af2e82e4712d9beede1a539d19cdc4c29ab4516b",
+    "frozen_engine_verified.py": "6c8858de52489bcb93f577f50b430cbb49bdcfa2a27836a9f637003f04daa59f",
+    "quantresearch.duckdb": "7ab7266ea692087b6c0a058d5342c83b9227e1fedad7e0db0e1a145dea99a464"
+  },
+  "historical_data_distributed": false,
+  "all_runtime_dependencies_included": false,
+  "environment_snapshot": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "duckdb": "1.3.2",
+    "pyarrow": "23.0.1",
+    "joblib": "1.6.0",
+    "scikit-learn": "1.6.1",
+    "statsmodels": "0.15.0",
+    "cvxpy": "1.6.7",
+    "clarabel": "0.11.1",
+    "lightgbm": "4.6.0",
+    "yfinance": "0.2.66",
+    "requests": "2.34.2",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.24.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "environment_is_not_lockfile": true,
+  "verified_checkpoint_hashes": {
+    "PR5": "0ef7cad1a4472dddb68f97ff073129da4b0388a5400ba842982bfeff500eae2f",
+    "PR7": "893e4e8cb3c4857cfab06ec1df08fd39e96357d87114bf664f85b6b856e78075",
+    "PR8": "935ea332eb7fba8a7ab1de45d00cd3650fdf65c47877e9a164e8f3bd65ccaacd"
+  }
+}

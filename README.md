@@ -280,3 +280,8 @@ Private financial data and generated research reports
 are not committed to the source repository.
 
 <!-- PHASE_4_END -->
+
+
+## V2 research update
+
+[Verified source release, retrospective results, and daily paper-monitoring runbook](research_updates/quantresearch_v2/README.md). V1 remains the incumbent; V2 is shadow-only. Prospective performance is pending.
